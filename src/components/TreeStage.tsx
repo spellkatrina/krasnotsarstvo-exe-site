@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
-import { ChevronLeft, ChevronRight, Minus, Plus, RotateCcw } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Minus, Plus, RotateCcw, RotateCw, ZoomIn } from 'lucide-react';
 import { levels, ornamentUrl, sceneNames, sceneWorld } from '../utils/treeBranches';
 import { paintFir, position, rings } from '../utils/fir';
 
@@ -19,6 +19,15 @@ type Props = {
 type Drag = { id:number; x:number; time:number; width:number; pan:number; limit:number };
 const clamp = (x:number,max:number) => Math.min(max,Math.max(-max,x));
 const motion = () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const plurals = new Intl.PluralRules('ru');
+
+function ballCount(count:number, total:number) {
+  if (!total) return 'Первый шар за вами';
+  const form = plurals.select(total);
+  if (count < total) return `Видно ${count} из ${total} ${form === 'one' ? 'шара' : 'шаров'}`;
+  if (form === 'one') return `На ёлке ${total} шар`;
+  return `Видны все ${total} ${form === 'few' ? 'шара' : 'шаров'}`;
+}
 
 function Crown({angle,lit,moving}:{angle:number;lit:boolean;moving:boolean}) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -59,6 +68,7 @@ const sparks = Array.from({length:38},(_,i)=>{
 export default function TreeStage({balls, start, active, zoom, busy, onZoom, onRead, onTurn, onFirst, children}:Props) {
   const total=balls.length;
   const count=Math.min(total,levels[zoom].capacity);
+  const extra=Math.min(total,levels[zoom+1]?.capacity ?? count)-count;
   const scale=levels[zoom].scale;
   const [phase,setPhase]=useState(0);
   const [parity,setParity]=useState(0);
@@ -72,7 +82,7 @@ export default function TreeStage({balls, start, active, zoom, busy, onZoom, onR
   const animation=useRef(0);
   const canopy=useRef<HTMLDivElement>(null);
   const [limit,setLimit]=useState(0);
-  const slots=rings[count<=12?0:count<=24?1:2];
+  const slots=rings.find(ring=>ring.length>=count) ?? rings[zoom];
   const direction=phase<0?-1:1;
   const adjacent=(sign:number)=>{
     if(!total)return 0;
@@ -275,7 +285,15 @@ export default function TreeStage({balls, start, active, zoom, busy, onZoom, onR
       {zoom>0 && <button aria-label="Показать ёлку целиком" title="Показать ёлку целиком" onClick={()=>onZoom(0)}><RotateCcw /></button>}
       <button aria-label="Отдалить ёлку" title="Отдалить ёлку" disabled={!zoom} onClick={()=>onZoom(zoom-1)}><Minus /></button>
     </div></div>
-    <p className="tree-guide" role="status">{total?`На ветках ${count} из ${total}`:'Первый шар за вами'}
-      {zoom>0 && ` · ${Math.round(scale*100)}%`}</p>
+    <div className="tree-guide">
+      <p role="status" aria-atomic="true">
+        {ballCount(count,total)}
+        {zoom>0 && <span className="tree-guide-scale"> · {Math.round(scale*100)}%</span>}
+      </p>
+      {count<total && <button type="button" disabled={busy} onClick={()=>extra ? onZoom(zoom+1) : turn(1)}>
+        {extra ? <><ZoomIn aria-hidden="true" />Показать ещё {extra}<span className="sr-only">, приблизив ёлку</span></>
+          : <><RotateCw aria-hidden="true" />Повернуть ёлку<span className="sr-only">, чтобы увидеть другие шары</span></>}
+      </button>}
+    </div>
   </div>;
 }

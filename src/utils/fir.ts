@@ -1,3 +1,5 @@
+import { levels } from './treeBranches';
+
 // Coordinates are in an 800 × 1000 orthographic view. Positive z faces the reader.
 const pi = Math.PI;
 const tau = pi * 2;
@@ -149,7 +151,7 @@ export function paintFir(canvas:HTMLCanvasElement, sprite:HTMLImageElement, rota
 
 // Populate a hemisphere in alternating rows, leaving space for the handles above each ball.
 export function ringPositions(level:number) {
-  const rows = [[1,2,2,3,4],[1,2,3,3,4,5,6],[1,2,3,4,5,5,6,7,9]][level];
+  const { rows } = levels[level];
   const result: {a:number; y:number; r:number; width:number}[] = [];
   for(let row=0;row<rows.length;row++) {
     const count=rows[row];
@@ -167,11 +169,11 @@ export function ringPositions(level:number) {
     }
   }
   // With only a handful of visitors spread their wishes throughout the tree.
-  if(!level) return [0,3,7,9,11,1,2,4,5,6,8,10].map(i=>result[i]);
+  if(!level) return [0,3,7,9,11,15,2,5,13,1,4,8,10,6,12,14].map(i=>result[i]);
   return result;
 }
 
-export const rings = [0,1,2].map(ringPositions);
+export const rings = levels.map((_,i)=>ringPositions(i));
 
 export function position(slot:ReturnType<typeof ringPositions>[number], rotation:number) {
   const a=slot.a+rotation;

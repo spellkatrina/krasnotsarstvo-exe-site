@@ -187,6 +187,7 @@
 .tree-demo {
   position:absolute; bottom:.5rem; right:1.5rem; color:#b4c7df; font-size:.8rem; pointer-events:none;
 }
+.tree-demo ~ .tree-shared .tree-controls-note { padding-bottom:2rem; }
 .tree-shared > .tree-intro, .memory-tree > .tree-intro {
   position:relative; z-index:1; margin:.45rem auto;
   padding:0 1rem; text-wrap:balance; color:#e4edf7;
@@ -297,9 +298,14 @@
 .tree-controls .tree-add { min-height:52px; padding:.75rem 1.65rem; color:#291d22; box-shadow:0 0 23px #d892263d; text-shadow:none; align-self:center; }
 .tree-guide {
   position:absolute; left:var(--gutter); bottom:calc(var(--foot-h) + 10%);
-  width:fit-content; margin:auto; padding:.16em .8em; font-size:1rem;
-  color:#fcf1d8; background:#06152399; border-radius:1em; pointer-events:none;
+  width:fit-content; padding:.42em .9em; font-size:clamp(1rem,1.1vw,1.22rem); line-height:1.28;
+  color:#fcf1d8; background:#061523db; border:1px solid #ffe2a34d; border-radius:1em;
+  font-variant-numeric:tabular-nums; text-wrap:balance;
 }
+.tree-guide button { display:flex; align-items:center; justify-content:center; gap:.35em; margin:.2em auto 0; color:#ffda90; font-weight:600; }
+.tree-guide button::after { content:''; position:absolute; inset:0; border-radius:1em; }
+.tree-guide button svg { width:1.08em; height:1.08em; }
+.tree-guide button:hover { color:#fff1ce; text-decoration:underline; text-underline-offset:.18em; }
 .tree-stage button:focus-visible { outline:2px solid #fff7cd; outline-offset:3px; }
 @media(hover:hover) {
   .fir-wheel button:hover,.tree-zoom button:enabled:hover { background:#ffdf9a; color:#151f31; }
@@ -323,9 +329,17 @@
   .fir-preview { display:none; }
   .tree-demo { font-size:.76rem; left:0; right:0; bottom:0; }
 }
+/* On narrow or tall screens the lower branches fill the width. Keep both controls below them. */
+@media(max-width:1050px), (max-aspect-ratio:3/2) {
+  .new-year .memory-tree[data-open=true] { --foot-h:110px; }
+  .tree-guide { bottom:90px; }
+  .tree-zoom-track { top:auto; bottom:98px; }
+  .tree-zoom { flex-direction:row; }
+  .tree-zoom button:not(:last-child) { border:0; }
+}
 @media(max-width:850px) {
   .new-year .memory-tree[data-open=true] {
-    --foot-h:126px;
+    --foot-h:156px;
     --fir-h:min(125vw,max(364px,calc(100svh - 276px)));
     --stage-h:calc(var(--fir-h) + 230px);
     min-height:var(--stage-h);
@@ -336,14 +350,13 @@
   .tree-stage[data-zoomed=true] .fir-wheel { top:23%; }
   .fir-wheel button { width:44px; }
   .tree-zoom-track { bottom:139px; right:.7rem; }
-  .tree-zoom { top:calc(100svh - 68px); flex-direction:row; }
   .tree-zoom button { min-width:38px; min-height:38px; }
-  .tree-zoom button:not(:last-child) { border:0; }
   .tree-controls { bottom:1.3rem; display:grid; grid-template-columns:repeat(2,1fr); gap:.2rem .1rem;
     padding:0 .6rem; margin-inline:auto; left:0; right:0; max-width:440px; }
   .tree-controls .tree-add { grid-row:1; grid-column:1/-1; justify-self:center; padding-inline:2rem; }
   .tree-controls > button:not(.tree-add) { width:auto; padding-inline:.2rem; font-size:1rem; }
-  .tree-guide { bottom:142px; left:.7rem; right:auto; font-size:.9rem; }
+  .tree-guide { bottom:132px; left:.7rem; max-width:calc(100% - 154px); padding:.38em .7em; font-size:.92rem; }
+  .tree-guide-scale { display:none; }
 }
 @media(max-width:850px) and (orientation:portrait) {
   .memory-tree[data-open=true]:not([data-stage=idle])::before {

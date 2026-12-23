@@ -246,8 +246,10 @@ export default function SharedTree({ openingDay, active, invite, setInvite }: Tr
       <button className="tree-post" onClick={() => openCard(null)}><Mail size={18} /> Открытка</button>
     </TreeStage>
     {ball && <p className="tree-controls-note"><small>
-      {zoom ? 'Листайте страницу вдоль веток. Стрелки поворачивают ёлку.'
-        : <>Потяните ёлку вбок<span className="fir-wheel-tip"> или приблизьте её колёсиком мыши</span>.</>}
+      {count < total && zoom < levels.length - 1
+        ? <>Чтобы увидеть больше шаров, приблизьте ёлку кнопкой&nbsp;«+»<span className="fir-wheel-tip"> или колёсиком мыши</span>.</>
+        : count < total ? 'Поворачивайте ёлку стрелками, чтобы увидеть остальные шары.'
+        : zoom ? 'Листайте страницу вдоль веток. Стрелки поворачивают ёлку.' : 'Потяните ёлку вбок, чтобы повернуть её.'}
       {' '}Нажмите на шар, чтобы прочитать послание.
     </small></p>}
     {!view && alert}
