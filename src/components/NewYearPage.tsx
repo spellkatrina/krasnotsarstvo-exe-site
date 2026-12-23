@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, Camera, Coffee, Dice5, FlaskConical, Gamepad2, Images, Mail, MapPin, Mic, Sparkles, Ticket } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, MapPin, Ticket } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import './NewYearPage.css';
 import { useNearViewport } from './DeferredContent';
@@ -7,19 +7,10 @@ import MemoryTree, { type TreeInvite } from './MemoryTree';
 import WinterOracle from './WinterOracle';
 import WinterShelf from './WinterShelf';
 import FestivalNav, { registrationUrl } from './FestivalNav';
+import FestivalProgram from './FestivalProgram';
 import FestivalDuck from './FestivalDuck';
 
 const address = 'Индустриальный проспект, 35, корп. 1';
-const program = [
-  { icon: Gamepad2, title: 'Официальный релиз «КрасноЦарство.exe»', text: 'Узнаем, как создавалась первая часть визуальной новеллы. Одними из первых увидим новую рисовку и познакомимся с обновлённой историей мира.' },
-  { icon: Mic, title: 'Лекция об играх, искусстве и памяти', text: 'Анна Столбова, искусствовед и учитель мировой художественной культуры школы № 323, расскажет, как игры и мнемотехники помогают детям запоминать новое на занятиях по искусству.' },
-  { icon: Mail, title: 'Новогодние мастер-классы', text: 'Сделаем игрушку на ёлку и напишем письмо себе в будущее. Его можно запечатать сургучом, чтобы до письма не добралось Заклятие Забвения.' },
-  { icon: Dice5, title: 'Настольные игры', text: 'Отправимся в приключение за игровым столом в Dungeons & Dragons. В мастерской придумаем правила и соберём прототип собственной настольной игры.' },
-  { icon: FlaskConical, title: 'Слобода алхимиков', text: 'Смешаем разные вещества и понаблюдаем, что произойдёт.' },
-  { icon: Sparkles, title: 'Книжный оракул', text: 'Вытянем Хронокарту и узнаем, что может ждать нас в 2027 году.' },
-  { icon: Images, title: 'Выставочные зоны', text: 'Познакомимся с новогодними традициями Петербурга и узнаем, в какие игры играли на заснеженных улицах Красногвардейского района.' },
-  { icon: Camera, title: 'Фотозона и подарки', text: 'Сфотографируемся у сверкающей стены с Искином, саркастическим искусственным интеллектом КрасноЦарства. Разыграем ароматическую свечу из лимитированной коллекции и другие подарки.' },
-];
 
 export default function NewYearPage() {
   const letter = useNearViewport();
@@ -49,21 +40,7 @@ export default function NewYearPage() {
         </a>
       </div>
     </header>
-    <section className="new-year__program" id="program" aria-labelledby="program-title">
-      <header className="program-heading">
-        <h2 id="program-title">Программа фестиваля</h2>
-        <p>Оставим декабрьские хлопоты за дверью «Ржевской». Впереди зимний день, когда можно вдоволь посмеяться, загадать желание и просто побыть вместе.</p>
-      </header>
-      <ul>{program.map(({ icon: Icon, title, text }) => <li key={title}>
-        <Icon className="new-year__icon" size={30} strokeWidth={1.5} aria-hidden="true" />
-        <h3>{title}</h3><p>{text}</p>
-      </li>)}</ul>
-      <div className="program-foot">
-        <Coffee size={25} aria-hidden="true" />
-        <p>В кафе можно согреться горячим чаем, взять с собой буклет о проекте и оставить предложение в ящике для идей.</p>
-        <p>Подробные анонсы отдельных событий появятся здесь чуть позже.</p>
-      </div>
-    </section>
+    <FestivalProgram />
     <FestivalDuck />
     <MemoryTree invite={invite} setInvite={setInvite} />
     <WinterOracle onBookSelect={chooseBook} />

@@ -217,19 +217,6 @@
   box-shadow: inset 0 0 0 1px #ffe4af, 0 4px 18px #050e1890;
 }
 .festival-register:hover { background: #ffe0a4; }
-.new-year__program { margin: 0 var(--gutter); padding: clamp(2.2rem,4.5vw,6rem) 0; }
-.program-heading { display: grid; align-items: end; grid-template-columns: 1fr 1fr; gap: 3vw; }
-.new-year .program-heading h2 { display: block; color: #ffe4b3; line-height: 1.07; text-wrap: balance; }
-.program-heading p { max-width: 62ch; color: #f0ddc4; font: italic clamp(1.06rem,1.22vw,1.5rem)/1.5 Georgia,serif; }
-.new-year__program ul { margin: clamp(1.6rem,3vw,3rem) 0; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(1.5rem,2.7vw,3.5rem); }
-.new-year__program li { border-top: 1px solid #b591595e; padding-top: clamp(1.1rem,1.5vw,1.8rem); }
-.new-year__icon { margin-bottom: .8rem; color: var(--gold); }
-.new-year__program li h3 { color: #ffe4b3; text-wrap: balance; }
-.new-year__program li p { margin-top: .6rem; max-width: 53ch; color: #d3dfea; font-size: clamp(1.0625rem,1.16vw,1.45rem); line-height: 1.48; }
-.program-foot { display: flex; align-items: center; gap: 1.1rem; border-block: 1px solid #af8e5655; padding: 1.2rem 0; }
-.program-foot svg { flex-shrink: 0; color: var(--gold); }
-.program-foot p { max-width: 66ch; color: #e2e5e9; }
-.program-foot p:last-child { margin-left: auto; max-width: 39ch; font-style: italic; color: #e7c794; }
 @media (min-width: 1101px) {
   .new-year .memory-tree, .new-year .winter-oracle, .new-year .winter-shelf { width: calc(100% - 2 * var(--gutter)); }
   .tree-eve { padding: clamp(2rem,4vw,6rem) 6%; }
@@ -239,9 +226,6 @@
   .winter-oracle .winter-oracle__deck { max-width: clamp(690px,43vw,1060px); }
   .shelf-layout .shelf-spine { --height: clamp(360px,25vw,590px); }
   .shelf-page .book-text, .shelf-page .book-question { max-width: 65ch; margin-inline: auto; }
-}
-@media (max-width: 1050px) {
-  .new-year__program ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (min-width:1061px) and (max-width:1220px) {
   .festival-nav { padding-inline:2vw; }
@@ -254,12 +238,6 @@
   .festival-nav__compact { display: block; margin-right: auto; }
   .festival-nav__home { margin-right: .5rem; }
 }
-@media (max-width: 700px) {
-  .program-heading { grid-template-columns: 1fr; gap: .9rem; }
-  .new-year .program-heading h2 { font-size: clamp(2rem,8vw,2.6rem); }
-  .program-foot { display: grid; align-items: start; grid-template-columns: auto 1fr; gap: .65rem .85rem; }
-  .program-foot p:last-child { grid-column: 2; margin: 0; max-width: unset; }
-}
 @media (max-width: 640px) {
   .festival-nav { padding-inline:.45rem; gap:.35rem; min-height:3.25rem; }
   .festival-nav__home { justify-content: center; width: 44px; margin: 0; }
@@ -271,9 +249,6 @@
   .festival-bauble { width:2.05rem; }
   .festival-nav > .festival-nav__ticket { padding-inline:.55rem; }
   .festival-nav__ticket svg:last-child { display:none; }
-  .new-year__program ul { grid-template-columns: minmax(0,1fr); gap: 1.2rem; }
-  .new-year__program li { padding-left: 2.6rem; position: relative; }
-  .new-year__icon { position: absolute; width: 24px; left: 0; top: 1.15rem; }
 }
 @media (max-width: 425px) {
   .festival-nav summary svg:first-child { display:none; }

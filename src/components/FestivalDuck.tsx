@@ -1,4 +1,4 @@
-import { ChefHat, Compass, Feather, RotateCcw } from 'lucide-react';
+import { ArrowUpRight, ChefHat, Compass, Feather, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { useNearViewport } from './DeferredContent';
 import './FestivalDuck.css';
@@ -26,7 +26,10 @@ export default function FestivalDuck() {
     <div className="festival-duck__copy">
       <p className="festival-kind">Квест с 23 декабря</p>
       <h2 id="duck-title">Найди утку</h2>
-      <p>Мы спрячем 100 маленьких уток по всей библиотеке «Ржевская». Приходите с 23 декабря и попробуйте отыскать одну из них!</p>
+      <p>В библиотеке «Ржевская» спрятаны 100 маленьких уток. Попробуйте отыскать одну из них!</p>
+      <p><a href="https://vk.ru/wall-17047312_17358" target="_blank" rel="noopener noreferrer">
+        НешУТОЧНЫЕ поиски в <span className="whitespace-nowrap">«Ржевской»&nbsp;<ArrowUpRight aria-hidden="true" /></span>
+      </a></p>
       <div className="festival-duck__play">
         <p role="status" aria-live="polite" aria-atomic="true">{message}</p>
         {found ? <button type="button" onClick={again}><RotateCcw size={15} aria-hidden="true" /> Спрятать ещё раз</button>

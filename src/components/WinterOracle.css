@@ -84,7 +84,8 @@
 }
 .winter-oracle__turn { position:relative; transform-style:preserve-3d; box-shadow:0 7px 35px #080314; border-radius:.5rem; }
 .winter-oracle__turn img { width:100%; border-radius:inherit; backface-visibility:hidden; box-shadow:0 0 0 1px #c4984f; }
-.winter-oracle__turn img + img { position:absolute; inset:0; transform:rotateY(180deg); }
+/* WebKit can paint the reverse over the revealed card even with backface-visibility. */
+.winter-oracle__turn img + img { position:absolute; inset:0; transform:rotateY(180deg); visibility:hidden; }
 .new-year .winter-oracle__reading h3 { font-size:clamp(1.55rem,2.3vw,2.2rem); color:#ffdd9c; outline:none; text-wrap:balance; }
 .winter-oracle__reading p { margin-top:.48rem; font:clamp(1rem,1.32vw,1.16rem)/1.47 Georgia,serif; text-wrap:pretty; }
 .winter-oracle__reading h4 { margin-top:1.15rem; }
@@ -110,11 +111,13 @@
 @media (prefers-reduced-motion:no-preference) {
   .winter-oracle__back img { transition:transform .2s,box-shadow .2s; }
   .winter-oracle__back { animation:winter-deal .38s var(--delay) backwards; }
-  .winter-oracle__turn { animation:winter-turn .72s ease-in-out; }
+  .winter-oracle__turn { --turn-duration:.72s; animation:winter-turn var(--turn-duration) ease-in-out; }
+  .winter-oracle__turn img + img { animation:winter-card-back calc(var(--turn-duration) / 2) step-end; }
   .winter-oracle__garland g:nth-child(3n) { animation:winter-twinkle 3s infinite alternate ease-in-out; }
   .winter-oracle__garland g:nth-child(3n + 1) { animation:winter-twinkle 2.45s -1.5s infinite alternate ease-in-out; }
   @keyframes winter-deal { from { transform:translateY(18%) rotate(0deg); opacity:.2; } }
   @keyframes winter-turn { from { transform:rotateY(-180deg); } 50% { transform:translateZ(45px) rotateY(-90deg); } }
+  @keyframes winter-card-back { from { visibility:visible; } to { visibility:hidden; } }
   @keyframes winter-twinkle { to { opacity:.48; } }
 }
 @media(min-width:861px) and (max-width:1100px) {
