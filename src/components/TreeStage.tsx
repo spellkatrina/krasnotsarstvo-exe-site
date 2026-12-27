@@ -24,6 +24,7 @@ const plurals = new Intl.PluralRules('ru');
 function ballCount(count:number, total:number) {
   if (!total) return 'Первый шар за вами';
   const form = plurals.select(total);
+  if (count < total && plurals.select(count) === 'one') return `Виден ${count} шар из ${total}`;
   if (count < total) return `Видно ${count} из ${total} ${form === 'one' ? 'шара' : 'шаров'}`;
   if (form === 'one') return `На ёлке ${total} шар`;
   return `Видны все ${total} ${form === 'few' ? 'шара' : 'шаров'}`;
@@ -34,6 +35,7 @@ function Crown({angle,lit,moving}:{angle:number;lit:boolean;moving:boolean}) {
   const [sprite, setSprite] = useState<HTMLImageElement>();
   useEffect(()=>{
     const image=new Image();
+    image.fetchPriority='high';
     image.onload=()=>setSprite(image);
     image.src='/winter/spruce-boughs.webp';
     return ()=>{ image.onload=null; };
@@ -223,7 +225,7 @@ export default function TreeStage({balls, start, active, zoom, busy, onZoom, onR
       const item=balls[index];
       const p=position(slot,offset);
       if(!p.opacity)return null;
-      const image=<img src={ornamentUrl(item.scene)} alt="" draggable="false" />;
+      const image=<img src={ornamentUrl(item.scene)} width={160} height={193} alt="" draggable="false" />;
       const style={left:p.x+'%',top:p.y+'%',width:p.width+'%',opacity:p.opacity};
       if(next)return <span key={'next'+i} className="tree-branch" style={style}>{image}</span>;
       return <button key={i} type="button" className="tree-branch" style={style} aria-pressed={active===i}

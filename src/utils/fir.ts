@@ -169,7 +169,7 @@ export function ringPositions(level:number) {
     }
   }
   // With only a handful of visitors spread their wishes throughout the tree.
-  if(!level) return [0,3,7,9,11,15,2,5,13,1,4,8,10,6,12,14].map(i=>result[i]);
+  if(!level) return [0,3,8,11,20,15,2,6,17,1,5,14,9,12,19,4,10,7,16,13,18].map(i=>result[i]);
   return result;
 }
 

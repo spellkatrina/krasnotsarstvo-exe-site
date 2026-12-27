@@ -250,7 +250,15 @@
   content:""; position:absolute; width:112%; height:110%; min-width:36px; min-height:36px;
   left:50%; top:53%; transform:translate(-50%,-50%); border-radius:50%;
 }
-.tree-branch img { width:100%; position:relative; transform-origin:50% 4%; pointer-events:none; }
+/* The glass sits inside the opaque centre of each watercolour, even on a slow connection. */
+.tree-branch:nth-of-type(3n+1) { --glass:#ac3346; }
+.tree-branch:nth-of-type(3n+2) { --glass:#276a91; }
+.tree-branch img {
+  width:100%; height:auto; position:relative; transform-origin:50% 4%; pointer-events:none;
+  background:
+    radial-gradient(circle closest-side at 36% 40%,#fffad9 2%,#fff5cf70 18%,transparent 47%),
+    radial-gradient(circle closest-side at 50% 58%,var(--glass,#bd8128) 44%,#392339 78%,#f6cf7c 86%,transparent 91%);
+}
 .tree-branch[aria-pressed=true], .tree-branch:focus-visible, .tree-branch:hover { z-index:1; }
 .tree-branch[aria-pressed=true]::before, .tree-branch:focus-visible::before {
   box-shadow:0 0 0 1px #fff3cc,0 0 10px 4px #ffc14d,0 0 22px 6px #fc953896;
