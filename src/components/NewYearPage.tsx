@@ -1,47 +1,28 @@
-import { ArrowLeft, ArrowUpRight, MapPin, Ticket } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import './NewYearPage.css';
 import { useNearViewport } from './DeferredContent';
-import { ResponsiveArtwork } from './ResponsiveArtwork';
+import WinterPost from './WinterPost';
+import { useWinterDay } from '../utils/useWinterDay';
+import { firstLetter, newYear, dayMs } from '../data/winterLetters';
 import MemoryTree, { type TreeInvite } from './MemoryTree';
 import WinterOracle from './WinterOracle';
 import WinterShelf from './WinterShelf';
-import FestivalNav, { registrationUrl } from './FestivalNav';
-import FestivalProgram from './FestivalProgram';
-import FestivalDuck from './FestivalDuck';
-
-const address = 'Индустриальный проспект, 35, корп. 1';
+import FestivalNav from './FestivalNav';
 
 export default function NewYearPage() {
+  const day = useWinterDay();
+  const celebrating = firstLetter + day * dayMs >= newYear;
   const letter = useNearViewport();
   const [bookIndex, chooseBook] = useState(0);
   const [invite, setInvite] = useState<TreeInvite>('countdown');
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    if (id === 'program' || id === 'duck' || id === 'letter') document.getElementById(id)?.scrollIntoView();
+    if (id === 'calendar' || id === 'letter') document.getElementById(id)?.scrollIntoView();
   }, []);
   return <main className="new-year">
     <FestivalNav invite={invite} setInvite={setInvite} />
-    <header className="new-year__hall">
-      <ResponsiveArtwork mobile="/winter/festival-hall-small.webp" desktop="/winter/festival-hall.webp"
-        breakpoint={720} className="new-year__scene" {...{fetchpriority: "high"}}
-        alt="Искин протягивает письмо с сургучной печатью. Рядом с настольной игрой спряталась маленькая утка." />
-      <div className="new-year__invitation">
-        <p className="festival-kind">Семейный фестиваль</p>
-        <h1>Новый год <span>в КрасноЦарстве</span></h1>
-        <p className="festival-hours"><time dateTime="2026-12-26">26 декабря 2026</time> <b>13:00–18:00</b></p>
-        <a className="new-year__address" href={'https://yandex.ru/maps/?text=' + encodeURIComponent('Санкт-Петербург, '+address)}
-          target="_blank" rel="noopener noreferrer">
-          <MapPin size={22} aria-hidden="true" />
-          <span>Библиотека «Ржевская»<small>Санкт-Петербург, {address} <ArrowUpRight size={16} aria-hidden="true" /></small></span>
-        </a>
-        <a className="festival-register" href={registrationUrl} target="_blank" rel="noopener noreferrer">
-          <Ticket size={20} aria-hidden="true" /> Зарегистрироваться <ArrowUpRight size={17} aria-hidden="true" />
-        </a>
-      </div>
-    </header>
-    <FestivalProgram />
-    <FestivalDuck />
+    <WinterPost day={day} />
     <MemoryTree invite={invite} setInvite={setInvite} />
     <WinterOracle onBookSelect={chooseBook} />
     <WinterShelf index={bookIndex} choose={chooseBook} />
@@ -57,7 +38,7 @@ export default function NewYearPage() {
           </span>
         </summary>
         <div className="winter-letter">
-          <h2>С наступающим Новым годом!</h2>
+          <h2>{celebrating ? 'С Новым годом!' : 'С наступающим Новым годом!'}</h2>
           <p>Пусть в новом году вам почаще звонят те, по кому вы скучаете. И пусть разговор длится так долго, что чай придётся заварить ещё раз.</p>
           <div className="winter-signature">Ваш Искин</div>
         </div>
